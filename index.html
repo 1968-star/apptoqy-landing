@@ -1,1 +1,222 @@
-temp
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AppStoqy - Sistema de Gestao para Assistencias Tecnicas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#f97316;--orange-dark:#ea580c;--dark:#0f172a;--dark2:#1e293b;--gray:#64748b;--white:#ffffff;--green:#22c55e;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--white);overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(15,23,42,0.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(249,115,22,0.15);}
+.logo{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;}.logo span{color:var(--orange);}
+.nav-links{display:flex;align-items:center;gap:32px;}
+.nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover{color:var(--orange);}
+.nav-cta{background:var(--orange);color:var(--white);padding:10px 24px;border-radius:100px;text-decoration:none;font-size:14px;font-weight:600;transition:all 0.2s;}
+.nav-cta:hover{background:var(--orange-dark);}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 40px 80px;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(249,115,22,0.12) 0%,transparent 70%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:60px 60px;}
+.hero-content{position:relative;text-align:center;max-width:900px;}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.3);padding:8px 20px;border-radius:100px;font-size:13px;font-weight:600;color:var(--orange);margin-bottom:32px;animation:fadeUp 0.6s ease both;}
+h1{font-family:'Syne',sans-serif;font-size:clamp(44px,7vw,84px);font-weight:800;line-height:1;letter-spacing:-2px;animation:fadeUp 0.6s 0.1s ease both;}
+h1 .hi{color:var(--orange);}
+.hero p{font-size:20px;color:rgba(255,255,255,0.6);max-width:600px;margin:24px auto 48px;line-height:1.6;animation:fadeUp 0.6s 0.2s ease both;}
+.btns{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;animation:fadeUp 0.6s 0.3s ease both;}
+.btn-p{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--orange),var(--orange-dark));color:var(--white);padding:16px 36px;border-radius:100px;text-decoration:none;font-size:16px;font-weight:700;box-shadow:0 8px 32px rgba(249,115,22,0.35);transition:all 0.3s;}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(249,115,22,0.5);}
+.btn-s{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,0.2);color:var(--white);padding:16px 36px;border-radius:100px;text-decoration:none;font-size:16px;font-weight:600;transition:all 0.3s;}
+.btn-s:hover{border-color:var(--orange);color:var(--orange);}
+.stats{display:flex;align-items:center;justify-content:center;gap:48px;margin-top:80px;padding-top:48px;border-top:1px solid rgba(255,255,255,0.08);animation:fadeUp 0.6s 0.4s ease both;}
+.stat-n{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--orange);}
+.stat-l{font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.sec{padding:100px 40px;}.container{max-width:1200px;margin:0 auto;}
+.lbl{display:inline-block;font-size:12px;font-weight:700;letter-spacing:3px;color:var(--orange);text-transform:uppercase;margin-bottom:16px;}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:800;line-height:1.1;margin-bottom:16px;}
+.sec-sub{font-size:18px;color:rgba(255,255,255,0.5);max-width:560px;line-height:1.6;}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:64px;}
+.card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:32px;transition:all 0.3s;}
+.card:hover{border-color:rgba(249,115,22,0.3);transform:translateY(-4px);}
+.icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px;background:rgba(249,115,22,0.12);}
+.card h3{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:10px;}
+.card p{font-size:15px;color:rgba(255,255,255,0.55);line-height:1.6;}
+.flow-sec{background:rgba(255,255,255,0.02);border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);}
+.flow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;margin-top:64px;}
+.flow-step{padding:28px 16px;text-align:center;border-right:1px solid rgba(255,255,255,0.06);}
+.flow-step:last-child{border-right:none;}
+.fn{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--orange-dark));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin:0 auto 16px;box-shadow:0 4px 16px rgba(249,115,22,0.3);}
+.flow-step h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:6px;}
+.flow-step p{font-size:12px;color:rgba(255,255,255,0.4);line-height:1.4;}
+.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:64px;}
+.plan{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:40px;position:relative;transition:all 0.3s;}
+.plan.feat{background:linear-gradient(135deg,rgba(249,115,22,0.12),rgba(234,88,12,0.06));border-color:rgba(249,115,22,0.4);transform:scale(1.03);}
+.plan-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--orange);color:var(--white);padding:6px 20px;border-radius:100px;font-size:12px;font-weight:700;}
+.plan-name{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:8px;}
+.plan-price{font-family:'Syne',sans-serif;font-size:52px;font-weight:800;color:var(--orange);line-height:1;}
+.plan-price span{font-size:18px;color:rgba(255,255,255,0.5);}
+.plan-desc{font-size:14px;color:rgba(255,255,255,0.5);margin:12px 0 28px;line-height:1.5;}
+.plan-feat{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:32px;}
+.plan-feat li{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,0.75);}
+.plan-feat li::before{content:"✓";color:var(--green);font-weight:700;flex-shrink:0;}
+.pbtn{display:block;text-align:center;text-decoration:none;padding:14px;border-radius:100px;font-size:15px;font-weight:700;transition:all 0.3s;}
+.pbtn-p{background:var(--orange);color:var(--white);}
+.pbtn-p:hover{background:var(--orange-dark);}
+.pbtn-o{border:1px solid rgba(255,255,255,0.2);color:var(--white);}
+.pbtn-o:hover{border-color:var(--orange);color:var(--orange);}
+.cta-sec{background:linear-gradient(135deg,rgba(249,115,22,0.15),rgba(234,88,12,0.05));border-top:1px solid rgba(249,115,22,0.2);border-bottom:1px solid rgba(249,115,22,0.2);text-align:center;padding:120px 40px;}
+.cta-sec h2{font-family:'Syne',sans-serif;font-size:clamp(36px,5vw,64px);font-weight:800;margin-bottom:16px;}
+.cta-sec p{font-size:18px;color:rgba(255,255,255,0.6);margin-bottom:48px;}
+.contacts{display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap;margin-top:48px;}
+.contacts a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:15px;}
+.contacts a:hover{color:var(--orange);}
+footer{padding:40px;text-align:center;border-top:1px solid rgba(255,255,255,0.06);font-size:13px;color:rgba(255,255,255,0.3);}
+footer span{color:var(--orange);}
+.wa{position:fixed;bottom:32px;right:32px;z-index:999;background:#25d366;color:var(--white);width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 8px 24px rgba(37,211,102,0.4);transition:all 0.3s;animation:bounce 2s infinite;}
+.wa:hover{transform:scale(1.1);}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(max-width:768px){nav{padding:16px 20px;}.nav-links{display:none;}.hero{padding:100px 20px 60px;}.stats{gap:24px;}.sec{padding:60px 20px;}.plan.feat{transform:none;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">App<span>Stoqy</span></div>
+  <div class="nav-links">
+    <a href="#func">Funcionalidades</a>
+    <a href="#fluxo">Como Funciona</a>
+    <a href="#planos">Planos</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <a href="https://wa.me/5562984551288?text=Ola!+Quero+conhecer+o+AppStoqy" target="_blank" class="nav-cta">Falar com Vendas</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="badge">🔧 Sistema para Assistencias Tecnicas</div>
+    <h1>Gerencie sua<br><span class="hi">oficina</span> com<br>inteligencia</h1>
+    <p>Do recebimento a entrega — controle total das suas ordens de servico, estoque, financeiro e clientes em um so lugar.</p>
+    <div class="btns">
+      <a href="https://wa.me/5562984551288?text=Quero+uma+demonstracao+do+AppStoqy" target="_blank" class="btn-p">📱 Ver Demonstracao</a>
+      <a href="#planos" class="btn-s">Ver Planos e Precos</a>
+    </div>
+    <div class="stats">
+      <div><div class="stat-n">100%</div><div class="stat-l">Web — acesse de qualquer lugar</div></div>
+      <div><div class="stat-n">9</div><div class="stat-l">Etapas no fluxo de producao</div></div>
+      <div><div class="stat-n">IA</div><div class="stat-l">Diagnostico inteligente</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="func">
+  <div class="container">
+    <div class="lbl">Funcionalidades</div>
+    <h2 class="sec-title">Tudo que sua oficina precisa</h2>
+    <p class="sec-sub">Sistema completo para assistencias tecnicas de equipamentos motorizados.</p>
+    <div class="grid3">
+      <div class="card"><div class="icon">📋</div><h3>OS Completa</h3><p>Cadastro de cliente e equipamento, numero automatico, fluxo de status, comprovantes com assinatura.</p></div>
+      <div class="card"><div class="icon">🤖</div><h3>Diagnostico por IA</h3><p>Inteligencia artificial sugere o diagnostico tecnico. Exclusivo no mercado!</p></div>
+      <div class="card"><div class="icon">💰</div><h3>Orcamento Profissional</h3><p>Gera orcamento com pecas e mao de obra, envia por WhatsApp e PDF, historico de negociacao.</p></div>
+      <div class="card"><div class="icon">📦</div><h3>Controle de Estoque</h3><p>Baixa automatica ao finalizar OS, alertas de estoque minimo, curva ABC de produtos.</p></div>
+      <div class="card"><div class="icon">💳</div><h3>Financeiro Integrado</h3><p>Lancamento automatico ao finalizar OS, fluxo de caixa, metas mensais, receitas e despesas.</p></div>
+      <div class="card"><div class="icon">📊</div><h3>Relatorios Completos</h3><p>Faturamento, produtividade por tecnico, servicos mais comuns, pecas mais trocadas.</p></div>
+      <div class="card"><div class="icon">⭐</div><h3>Portal do Cliente</h3><p>Cliente acompanha a OS pelo celular via link unico e avalia o servico com estrelas.</p></div>
+      <div class="card"><div class="icon">🔔</div><h3>Notificacoes</h3><p>Alertas de OS paradas, equipamentos prontos nao retirados, garantias vencendo e estoque critico.</p></div>
+      <div class="card"><div class="icon">🎁</div><h3>Programa de Fidelidade</h3><p>Sistema de pontos para clientes fieis, historico de servicos, databook de equipamentos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec flow-sec" id="fluxo">
+  <div class="container">
+    <div class="lbl">Como Funciona</div>
+    <h2 class="sec-title">Fluxo completo da OS</h2>
+    <p class="sec-sub">Do recebimento a entrega, cada etapa controlada.</p>
+    <div class="flow-grid">
+      <div class="flow-step"><div class="fn">1</div><h4>Entrada</h4><p>Cadastra e gera comprovante</p></div>
+      <div class="flow-step"><div class="fn">2</div><h4>Diagnostico</h4><p>Tecnico analisa com IA</p></div>
+      <div class="flow-step"><div class="fn">3</div><h4>Orcamento</h4><p>Envia por WhatsApp</p></div>
+      <div class="flow-step"><div class="fn">4</div><h4>Autorizado</h4><p>Cliente aprova</p></div>
+      <div class="flow-step"><div class="fn">5</div><h4>Em Reparo</h4><p>Tecnico executa</p></div>
+      <div class="flow-step"><div class="fn">6</div><h4>Teste Final</h4><p>Verifica qualidade</p></div>
+      <div class="flow-step"><div class="fn">7</div><h4>Pronto</h4><p>Avisa o cliente</p></div>
+      <div class="flow-step"><div class="fn">8</div><h4>Entrega</h4><p>Comprovante assinado</p></div>
+      <div class="flow-step" style="border-right:none"><div class="fn">9</div><h4>Finalizado</h4><p>Lanca no financeiro</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="planos" style="background:rgba(255,255,255,0.01);border-top:1px solid rgba(255,255,255,0.06)">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="lbl">Planos</div>
+      <h2 class="sec-title">Escolha seu plano</h2>
+      <p class="sec-sub" style="margin:0 auto">Sem taxa de adesao. Cancele quando quiser.</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan">
+        <div class="plan-name">Basico</div>
+        <div class="plan-price">R$ 79<span>/mes</span></div>
+        <div class="plan-desc">Ideal para oficinas pequenas que estao comecando.</div>
+        <ul class="plan-feat">
+          <li>OS ilimitadas</li><li>Cadastro de clientes</li><li>Controle de estoque</li>
+          <li>Comprovantes PDF</li><li>WhatsApp integrado</li><li>1 usuario tecnico</li>
+        </ul>
+        <a href="https://wa.me/5562984551288?text=Quero+o+plano+Basico+do+AppStoqy" target="_blank" class="pbtn pbtn-o">Comecar agora</a>
+      </div>
+      <div class="plan feat">
+        <div class="plan-badge">🔥 Mais popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">R$ 149<span>/mes</span></div>
+        <div class="plan-desc">Para oficinas que querem crescer com controle total.</div>
+        <ul class="plan-feat">
+          <li>Tudo do Basico</li><li>Diagnostico por IA</li><li>Modulo Financeiro completo</li>
+          <li>Metas mensais</li><li>Relatorios avancados</li><li>Portal do cliente</li>
+          <li>Programa de fidelidade</li><li>3 usuarios tecnicos</li>
+        </ul>
+        <a href="https://wa.me/5562984551288?text=Quero+o+plano+Pro+do+AppStoqy" target="_blank" class="pbtn pbtn-p">Assinar Pro</a>
+      </div>
+      <div class="plan">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price">R$ 299<span>/mes</span></div>
+        <div class="plan-desc">Para redes de assistencias com multiplas unidades.</div>
+        <ul class="plan-feat">
+          <li>Tudo do Pro</li><li>Multiplas unidades</li><li>Usuarios ilimitados</li>
+          <li>Relatorios por unidade</li><li>Suporte prioritario</li><li>Treinamento incluido</li>
+        </ul>
+        <a href="https://wa.me/5562984551288?text=Quero+o+plano+Enterprise+do+AppStoqy" target="_blank" class="pbtn pbtn-o">Falar com vendas</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-sec" id="contato">
+  <div class="container">
+    <h2>Pronto para organizar<br>sua <span style="color:var(--orange)">oficina</span>?</h2>
+    <p>Comece hoje mesmo. Configuracao rapida, suporte completo.</p>
+    <div class="btns">
+      <a href="https://wa.me/5562984551288?text=Quero+comecar+a+usar+o+AppStoqy" target="_blank" class="btn-p">📱 Falar no WhatsApp</a>
+      <a href="https://app-stockpile.vercel.app" target="_blank" class="btn-s">Ver demonstracao ao vivo</a>
+    </div>
+    <div class="contacts">
+      <span>📍 Goiania, Goias</span>
+      <a href="https://wa.me/5562984551288">(62) 98455-1288</a>
+      <a href="mailto:ratoventania@gmail.com">ratoventania@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>2026 <span>AppStoqy</span> — Desenvolvido por <span>Luiz Carlos</span> — Goiania, GO</p>
+</footer>
+
+<a href="https://wa.me/5562984551288?text=Ola!+Quero+conhecer+o+AppStoqy" target="_blank" class="wa">💬</a>
+
+</body>
+</html>
